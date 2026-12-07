@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-// TODO(ijtimoiy-kirish): Google/Apple keyinroq yoqiladi — pastdagi kommentlarni oching
-// import '../../services/google_auth_service.dart';
+import '../../services/google_auth_service.dart';
 import '../../state/auth_provider.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
@@ -26,33 +25,30 @@ class _LoginScreenState extends State<LoginScreen> {
   final _loginController = TextEditingController();
   final _passwordController = TextEditingController();
 
-  // TODO(ijtimoiy-kirish): Google kirish keyinroq yoqiladi — kommentni oching
-  // (backend /auth/google va google_auth_service.dart tayyor turibdi)
-  //
-  // bool _googleLoading = false;
-  // final _googleAuth = GoogleAuthService();
-  //
-  // Future<void> _googleSubmit() async {
-  //   setState(() {
-  //     _googleLoading = true;
-  //     _error = null;
-  //   });
-  //   try {
-  //     final creds = await _googleAuth.signIn(context);
-  //     if (creds == null || creds.isEmpty) return; // foydalanuvchi bekor qildi
-  //     if (!mounted) return;
-  //     await context.read<AuthProvider>().loginWithGoogle(
-  //           idToken: creds.idToken,
-  //           accessToken: creds.accessToken,
-  //         );
-  //     if (!mounted) return;
-  //     Navigator.of(context).pushNamedAndRemoveUntil('/home', (r) => false);
-  //   } catch (e) {
-  //     if (mounted) setState(() => _error = e.toString());
-  //   } finally {
-  //     if (mounted) setState(() => _googleLoading = false);
-  //   }
-  // }
+  bool _googleLoading = false;
+  final _googleAuth = GoogleAuthService();
+
+  Future<void> _googleSubmit() async {
+    setState(() {
+      _googleLoading = true;
+      _error = null;
+    });
+    try {
+      final creds = await _googleAuth.signIn(context);
+      if (creds == null || creds.isEmpty) return;
+      if (!mounted) return;
+      await context.read<AuthProvider>().loginWithGoogle(
+            idToken: creds.idToken,
+            accessToken: creds.accessToken,
+          );
+      if (!mounted) return;
+      Navigator.of(context).pushNamedAndRemoveUntil('/home', (r) => false);
+    } catch (e) {
+      if (mounted) setState(() => _error = e.toString());
+    } finally {
+      if (mounted) setState(() => _googleLoading = false);
+    }
+  }
 
   @override
   void dispose() {
@@ -90,31 +86,30 @@ class _LoginScreenState extends State<LoginScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           PrimaryButton(label: 'Kirish', showArrow: false, isLoading: _loading, onPressed: _submit),
-          // TODO(ijtimoiy-kirish): Google/Apple tugmalari keyinroq yoqiladi — kommentni oching
-          //
-          // const SizedBox(height: 14),
-          // Row(
-          //   children: [
-          //     const Expanded(child: Divider(color: AppColors.cardBorder)),
-          //     Padding(
-          //       padding: const EdgeInsets.symmetric(horizontal: 12),
-          //       child: Text('yoki', style: AppTextStyles.caption),
-          //     ),
-          //     const Expanded(child: Divider(color: AppColors.cardBorder)),
-          //   ],
-          // ),
-          // const SizedBox(height: 14),
-          // SecondaryButton(
-          //   label: _googleLoading ? 'Kutilmoqda...' : 'Google bilan davom etish',
-          //   icon: _googleLoading
-          //       ? const SizedBox(
-          //           width: 18,
-          //           height: 18,
-          //           child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF4285F4)),
-          //         )
-          //       : const Icon(Icons.g_mobiledata_rounded, size: 26, color: Color(0xFF4285F4)),
-          //   onPressed: _googleLoading ? null : _googleSubmit,
-          // ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              const Expanded(child: Divider(color: AppColors.cardBorder)),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Text('yoki', style: AppTextStyles.caption),
+              ),
+              const Expanded(child: Divider(color: AppColors.cardBorder)),
+            ],
+          ),
+          const SizedBox(height: 14),
+          SecondaryButton(
+            label: _googleLoading ? 'Kutilmoqda...' : 'Google bilan davom etish',
+            icon: _googleLoading
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF4285F4)),
+                  )
+                : const Icon(Icons.g_mobiledata_rounded, size: 26, color: Color(0xFF4285F4)),
+            onPressed: _googleLoading ? null : _googleSubmit,
+          ),
+          // TODO(ijtimoiy-kirish): Apple keyinroq yoqiladi — kommentni oching
           // const SizedBox(height: 10),
           // SecondaryButton(
           //   label: 'Apple bilan davom etish',

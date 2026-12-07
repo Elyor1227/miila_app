@@ -62,7 +62,7 @@ class _DeleteDataScreenState extends State<DeleteDataScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.blush,
-      appBar: AppBar(title: Text('Ma\'lumotlarni o\'chirish', style: AppTextStyles.h4)),
+      appBar: AppBar(title: Text('Hisobni o\'chirish', style: AppTextStyles.h4)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),

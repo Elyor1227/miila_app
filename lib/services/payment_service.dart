@@ -1,4 +1,8 @@
+import 'package:flutter/foundation.dart';
+
 import 'api_client.dart';
+
+const kProBotUsername = '@porlapayment1_bot';
 
 class PaymentRecord {
   final String id;
@@ -62,6 +66,9 @@ class SubscriptionInfo {
 /// /payments endpointlari (M-16, M-21).
 class PaymentService {
   final _api = ApiClient.instance;
+
+  /// iOS (App Store) ilovasida ilova ichida to'lov yo'q — faqat Porla platformasi / Telegram bot haqida ma'lumot.
+  static bool get inAppPaymentsAllowed => defaultTargetPlatform != TargetPlatform.iOS;
 
   /// To'lov yaratadi va gateway checkout URL qaytaradi.
   Future<String> initiate({required String planKey, required String provider}) async {

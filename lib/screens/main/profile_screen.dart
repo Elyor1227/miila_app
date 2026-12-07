@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../services/analytics_service.dart';
+import '../../services/payment_service.dart';
 import '../../state/auth_provider.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
+import '../../widgets/pro_purchase_notice.dart';
 import '../../widgets/settings_tile.dart';
 
 /// M-13 — Profil (real /auth/me va /analytics'ga ulangan)
@@ -85,7 +87,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const Divider(height: 1),
                   SettingsTile(
                     icon: Icons.delete_outline_rounded,
-                    title: 'Ma\'lumotlarni o\'chirish',
+                    title: 'Hisobni o\'chirish',
                     onTap: () => Navigator.of(context).pushNamed('/delete-data'),
                   ),
                   const Divider(height: 1),
@@ -210,7 +212,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildPremiumCard(BuildContext context) {
-    return Container(
+    final card = Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: const LinearGradient(colors: [Color(0xFFE0B458), AppColors.gold]),
@@ -233,19 +235,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ],
             ),
           ),
-          const SizedBox(width: 8),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).pushNamed('/payment'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: AppColors.gold,
-              minimumSize: const Size(0, 36),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+          if (PaymentService.inAppPaymentsAllowed) ...[
+            const SizedBox(width: 8),
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).pushNamed('/payment'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: AppColors.gold,
+                minimumSize: const Size(0, 36),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+              ),
+              child: const Text('Sotib olish', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
             ),
-            child: const Text('Sotib olish', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-          ),
+          ],
         ],
       ),
+    );
+    if (PaymentService.inAppPaymentsAllowed) return card;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        card,
+        const SizedBox(height: 12),
+        const ProPurchaseNotice(),
+      ],
     );
   }
 

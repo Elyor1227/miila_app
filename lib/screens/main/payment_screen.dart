@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../services/payment_service.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
+import '../../widgets/pro_purchase_notice.dart';
 import '../../widgets/primary_button.dart';
 
 /// M-16 — To'lov / Obuna (real /payments/initiate'ga ulangan)
@@ -54,6 +55,18 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!PaymentService.inAppPaymentsAllowed) {
+      return Scaffold(
+        backgroundColor: AppColors.blush,
+        appBar: AppBar(title: Text('Obuna', style: AppTextStyles.h4)),
+        body: const SafeArea(
+          child: Padding(
+            padding: EdgeInsets.all(20),
+            child: ProPurchaseNotice(),
+          ),
+        ),
+      );
+    }
     final total = _plan == 'yearly' ? '399 000 so\'m' : '49 000 so\'m';
     return Scaffold(
       backgroundColor: AppColors.blush,

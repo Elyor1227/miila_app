@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../services/payment_service.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
+import '../../widgets/pro_purchase_notice.dart';
 import '../../widgets/settings_tile.dart';
 
 /// M-21 — Obuna boshqaruvi (real /payments API'larga ulangan)
@@ -232,15 +233,17 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       ),
                       child: Column(
                         children: [
-                          SettingsTile(
-                            icon: Icons.swap_horiz_rounded,
-                            title: 'Tarifni o\'zgartirish',
-                            subtitle: _info?.planLabel ?? '—',
-                            onTap: () => Navigator.of(context)
-                                .pushNamed('/payment')
-                                .then((_) => _load()),
-                          ),
-                          const Divider(height: 1),
+                          if (PaymentService.inAppPaymentsAllowed) ...[
+                            SettingsTile(
+                              icon: Icons.swap_horiz_rounded,
+                              title: 'Tarifni o\'zgartirish',
+                              subtitle: _info?.planLabel ?? '—',
+                              onTap: () => Navigator.of(context)
+                                  .pushNamed('/payment')
+                                  .then((_) => _load()),
+                            ),
+                            const Divider(height: 1),
+                          ],
                           SettingsTile(
                             icon: Icons.receipt_long_rounded,
                             title: 'To\'lovlar tarixi',
@@ -250,6 +253,10 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         ],
                       ),
                     ),
+                    if (!PaymentService.inAppPaymentsAllowed) ...[
+                      const SizedBox(height: 18),
+                      const ProPurchaseNotice(),
+                    ],
                     if (_info?.isPro == true && _info?.cancelled != true) ...[
                       const SizedBox(height: 18),
                       OutlinedButton(

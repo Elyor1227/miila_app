@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import '../../models/course.dart';
 import '../../services/api_client.dart';
 import '../../services/courses_service.dart';
+import '../../services/payment_service.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
 import '../../widgets/course_icon.dart';
+import '../../widgets/pro_purchase_notice.dart';
 import 'lesson_screen.dart';
 import 'quiz_screen.dart';
 
@@ -363,21 +365,24 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
             ),
           ),
         const SizedBox(height: 10),
-        SizedBox(
-          height: 56,
-          child: ElevatedButton(
-            onPressed: () => Navigator.of(context).pushNamed('/payment'),
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.gold),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text('Premiumga o\'ting', style: AppTextStyles.button),
-                const SizedBox(width: 8),
-                const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 18),
-              ],
+        if (PaymentService.inAppPaymentsAllowed)
+          SizedBox(
+            height: 56,
+            child: ElevatedButton(
+              onPressed: () => Navigator.of(context).pushNamed('/payment'),
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.gold),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('Premiumga o\'ting', style: AppTextStyles.button),
+                  const SizedBox(width: 8),
+                  const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 18),
+                ],
+              ),
             ),
-          ),
-        ),
+          )
+        else
+          const ProPurchaseNotice(),
       ],
     );
   }
